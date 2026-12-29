@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alexander Kuba | Data and software</title>
+  <meta name="description" content="Alexander Kuba, Computer Science master's student at Roskilde University and student safety data analyst at Falck in Copenhagen.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="wrap top">
+    <a class="name" href="#main">Alexander Kuba</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap intro">
+      <h1>I build software and models that work with real data.</h1>
+      <p class="lead">I’m Alexander, a Computer Science master’s student at Roskilde University. I also work as a student data analyst at Falck in Copenhagen, where I clean and check safety data. My recent team projects include a model that predicts marathon finish times, trained on real race results, and a neural network written in Java without a machine learning library. I graduate in June 2027.</p>
+      <p class="links">
+        <a class="button" href="mailto:alexander.kuba@proton.me">Email me</a>
+        <a href="https://github.com/4l3ks22">GitHub</a>
+        <a href="https://www.linkedin.com/in/alexander-kuba22">LinkedIn</a>
+      </p>
+    </section>
+
+    <section class="wrap" id="projects">
+      <h2>Projects</h2>
+
+      <article class="feature">
+        <div>
+          <h3>Predicting marathon slowdowns</h3>
+          <p class="meta">Master’s project with one partner, 2026</p>
+          <p>We cleaned 235,691 results from the Boston, New York and Hamburg marathons, joined them with weather and course elevation, and compared three types of neural network.</p>
+          <p>Tests on 12 race days the models had not seen showed that weather and elevation added little beyond the runner’s own pacing. We also built a web app where runners enter their splits and see a predicted finish.</p>
+          <p class="tech">Python, pandas, Keras, Gradio</p>
+        </div>
+        <figure>
+          <figcaption>Average error when predicting finish time from the halfway split</figcaption>
+          <dl class="bars">
+            <div><dt>Our model</dt><dd class="ours">6.8 min</dd></div>
+            <div><dt>Assuming an even pace</dt><dd class="even">13.9 min</dd></div>
+          </dl>
+        </figure>
+      </article>
+
+      <article class="feature">
+        <div>
+          <h3>Neural network from scratch</h3>
+          <p class="meta">Bachelor project with one partner, 2025</p>
+          <p>A network that recognises handwritten digits, with forward and backward propagation written by hand instead of using a machine learning library. It reaches over 95% accuracy on 1,797 test images.</p>
+          <p class="tech">Java, JUnit. <a href="https://github.com/4l3ks22/Bachelor-Neural-Networks">View the neural network code</a></p>
+        </div>
+        <figure>
+          <figcaption>Ten of the test images, 8 × 8 pixels each</figcaption>
+          <img src="digits.svg" width="980" height="80" alt="Pixelated handwritten digits from zero to nine">
+        </figure>
+      </article>
+
+      <div class="grid">
+        <article>
+          <h3>Movie database web app</h3>
+          <p class="meta">Team of three, 2025</p>
+          <p>Search, ratings and bookmarks for movies and series. I worked mainly on the data model, the API, login and the structure of the React app.</p>
+          <p class="tech">C#, ASP.NET Core, PostgreSQL, React. <a href="https://github.com/4l3ks22/IT-Complex-Systems-Project">View the movie app code</a></p>
+        </article>
+        <article>
+          <h3>Reading text in captcha images</h3>
+          <p class="meta">Deep learning project with one partner, 2026</p>
+          <p>A convolutional and recurrent network built with a dataset of 88,835 images. It reads 97.65% of the test images fully correctly.</p>
+          <p class="tech">Python, Keras</p>
+        </article>
+        <article>
+          <h3>Automatic plant watering</h3>
+          <p class="meta">Master’s specialization project with one partner, 2026</p>
+          <p>A controller that waters a plant when the soil is dry, and stops the pump and asks for a refill when the tank is empty.</p>
+          <p class="tech">C++, Arduino. <a href="https://github.com/4l3ks22/Plant-Watering-System-Arduino">View the plant watering code</a></p>
+        </article>
+        <article>
+          <h3>Fitness tracker for Android</h3>
+          <p class="meta">With one partner, 2024</p>
+          <p>An app for creating workout plans and running timed workouts, with everything saved in a local database.</p>
+          <p class="tech">Kotlin, Jetpack Compose, Room, Figma</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="experience">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">Aug 2026 – present</p>
+          <div>
+            <h3>Safety Data Analyst, student assistant</h3>
+            <p class="meta">Falck, Copenhagen</p>
+            <p>I merge and clean safety data, check it for mapping errors and produce monthly safety reports.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Aug – Dec 2025</p>
+          <div>
+            <h3>Quality Data Analyst, student assistant</h3>
+            <p class="meta">Falck, Copenhagen</p>
+            <p>I handled audit reporting for the quality team, from cleaning and validating the data to building Power BI dashboards.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">May 2023 – Aug 2025</p>
+          <div>
+            <h3>IT Support, student assistant</h3>
+            <p class="meta">A.P. Moller - Maersk, Copenhagen</p>
+            <p>I handled 10–20 support tickets a day for Windows and Mac users, including software problems and laptop repairs.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap" id="education">
+      <h2>Education</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">2025 – 2027 (expected)</p>
+          <div>
+            <h3>Master’s degree, Computer Science</h3>
+            <p class="meta">Roskilde University</p>
+            <p>Deep Learning, Data &amp; Things, Complex IT Systems, Algorithms for Optimization and Planning</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2022 – 2025</p>
+          <div>
+            <h3>International Bachelor in Natural Sciences, Computer Science</h3>
+            <p class="meta">Roskilde University</p>
+            <p>Statistical Models, Data Science and Visualization, Scientific Computing, Software Development</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap" id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Data</dt><dd>Python (pandas, NumPy, scikit-learn, Keras), SQL, PostgreSQL, Power BI, Excel</dd></div>
+        <div><dt>Software</dt><dd>C#, ASP.NET Core, Java, JavaScript, React, Kotlin, Git</dd></div>
+        <div><dt>Languages</dt><dd>Slovak (native), Czech (fluent), English (fluent)</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="lead">I’m open to all kinds of computer science jobs in the Copenhagen area, from software development and IT to data and machine learning.</p>
+      <p class="links">
+        <a class="button" href="mailto:alexander.kuba@proton.me">alexander.kuba@proton.me</a>
+        <a href="https://github.com/4l3ks22">GitHub</a>
+        <a href="https://www.linkedin.com/in/alexander-kuba22">LinkedIn</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
