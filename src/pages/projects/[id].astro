@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ProjectFigure from '../../components/ProjectFigure.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => data.page);
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<Layout title={`${project.data.title} | Alexander Kuba`} description={project.data.summary}>
+  <article>
+    <header class="wrap page-head">
+      <p><a href="/projects/">All projects</a></p>
+      <h1>{project.data.title}</h1>
+      <p class="lead">{project.data.summary}</p>
+      <p class="meta">{project.data.context}</p>
+      <p class="tech">{project.data.tech}</p>
+      {project.data.code && <p class="links"><a class="button" href={project.data.code}>View the code</a></p>}
+    </header>
+    <div class="wrap"><div class="panel"><ProjectFigure id={project.id} /></div></div>
+    <div class="wrap prose"><Content /></div>
+  </article>
+</Layout>

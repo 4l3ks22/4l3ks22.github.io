@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={url} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap top">
+      <a class="name" href="/">Alexander Kuba</a>
+      <nav aria-label="Main">
+        <a href="/projects/">Projects</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p class="lead">I’m open to all kinds of computer science jobs in the Copenhagen area, from software development and IT to data and machine learning.</p>
+        <p class="links">
+          <a class="button" href="mailto:alexander.kuba@proton.me">alexander.kuba@proton.me</a>
+          <a href="https://github.com/4l3ks22">GitHub</a>
+          <a href="https://www.linkedin.com/in/alexander-kuba22">LinkedIn</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

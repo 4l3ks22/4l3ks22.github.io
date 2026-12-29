@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout title="Projects | Alexander Kuba" description="Data, machine learning and software projects by Alexander Kuba.">
+  <section class="wrap page-head">
+    <h1>Projects</h1>
+    <p class="lead">Most of these started as university projects, built with a partner or in a small team.</p>
+  </section>
+  <section class="wrap grid all">
+    {projects.map(({ id, data }) => (
+      <article>
+        <h2>{data.page ? <a href={`/projects/${id}/`}>{data.title}</a> : data.title}</h2>
+        <p class="meta">{data.context}</p>
+        <p>{data.summary}</p>
+        <p class="tech">{data.tech}</p>
+        {!data.page && data.code && <p><a href={data.code}>Code for {data.title}</a></p>}
+      </article>
+    ))}
+  </section>
+</Layout>

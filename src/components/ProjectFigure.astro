@@ -1,0 +1,29 @@
+---
+// The picture that goes with a project. "id" is the project's file name.
+const { id } = Astro.props;
+---
+{id === 'marathon' && (
+  <figure>
+    <figcaption>Average error when predicting finish time from the halfway split</figcaption>
+    <dl class="bars">
+      <div><dt>Our model</dt><dd class="ours">6.8 min</dd></div>
+      <div><dt>Assuming an even pace</dt><dd class="even">13.9 min</dd></div>
+    </dl>
+  </figure>
+)}
+{id === 'neural-network' && (
+  <figure>
+    <figcaption>Ten of the test images, 8 × 8 pixels each</figcaption>
+    <img src="/digits.svg" width="980" height="80" alt="Pixelated handwritten digits from zero to nine" />
+  </figure>
+)}
+{id === 'movie-app' && (
+  <figure>
+    <figcaption>How a search travels through the app and back</figcaption>
+    <ol class="layers">
+      <li><strong>React app</strong> Pages, search and login</li>
+      <li><strong>C# API</strong> Checks the request and gets the data</li>
+      <li><strong>PostgreSQL</strong> Titles, people, users and ratings</li>
+    </ol>
+  </figure>
+)}

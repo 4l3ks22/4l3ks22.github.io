@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ProjectFigure from '../components/ProjectFigure.astro';
+
+const projects = (await getCollection('projects', ({ data }) => data.page)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+<Layout
+  title="Alexander Kuba | Data and software"
+  description="Alexander Kuba, Computer Science master’s student at Roskilde University and student safety data analyst at Falck in Copenhagen."
+>
+    <section class="wrap intro">
+      <h1>I build software and models that work with real data.</h1>
+      <p class="lead">I’m Alexander, a Computer Science master’s student at Roskilde University. I also work as a student data analyst at Falck in Copenhagen, where I clean and check safety data. My recent team projects include a model that predicts marathon finish times, trained on real race results, and a neural network written in Java without a machine learning library. I graduate in June 2027.</p>
+      <p class="links">
+        <a class="button" href="mailto:alexander.kuba@proton.me">Email me</a>
+        <a href="https://github.com/4l3ks22">GitHub</a>
+        <a href="https://www.linkedin.com/in/alexander-kuba22">LinkedIn</a>
+      </p>
+    </section>
+
+    <section class="wrap" id="projects">
+      <h2>Selected projects</h2>
+      {projects.map(({ id, data }) => (
+        <article class="feature">
+          <div>
+            <h3><a href={`/projects/${id}/`}>{data.title}</a></h3>
+            <p class="meta">{data.context}</p>
+            <p>{data.summary}</p>
+            <p class="tech">{data.tech}</p>
+          </div>
+          <ProjectFigure id={id} />
+        </article>
+      ))}
+      <p class="links"><a class="button" href="/projects/">See all projects</a></p>
+    </section>
+
+    <section class="wrap" id="experience">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">Aug 2026 – present</p>
+          <div>
+            <h3>Safety Data Analyst, student assistant</h3>
+            <p class="meta">Falck, Copenhagen</p>
+            <p>I merge and clean safety data, check it for mapping errors and produce monthly safety reports.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Aug – Dec 2025</p>
+          <div>
+            <h3>Quality Data Analyst, student assistant</h3>
+            <p class="meta">Falck, Copenhagen</p>
+            <p>I handled audit reporting for the quality team, from cleaning and validating the data to building Power BI dashboards.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">May 2023 – Aug 2025</p>
+          <div>
+            <h3>IT Support, student assistant</h3>
+            <p class="meta">A.P. Moller - Maersk, Copenhagen</p>
+            <p>I handled 10–20 support tickets a day for Windows and Mac users, including software problems and laptop repairs.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap" id="education">
+      <h2>Education</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">2025 – 2027 (expected)</p>
+          <div>
+            <h3>Master’s degree, Computer Science</h3>
+            <p class="meta">Roskilde University</p>
+            <p>Deep Learning, Data &amp; Things, Complex IT Systems, Algorithms for Optimization and Planning</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2022 – 2025</p>
+          <div>
+            <h3>International Bachelor in Natural Sciences, Computer Science</h3>
+            <p class="meta">Roskilde University</p>
+            <p>Statistical Models, Data Science and Visualization, Scientific Computing, Software Development</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap" id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Data</dt><dd>Python (pandas, NumPy, scikit-learn, Keras), SQL, PostgreSQL, Power BI, Excel</dd></div>
+        <div><dt>Software</dt><dd>C#, ASP.NET Core, Java, JavaScript, React, Kotlin, Git</dd></div>
+        <div><dt>Languages</dt><dd>Slovak (native), Czech (fluent), English (fluent)</dd></div>
+      </dl>
+    </section>
+</Layout>
